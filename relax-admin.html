@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relax Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#6b1620;--deep:#3e0c14;--cream:#f5ecdd;--milk:#fbf6ec;--gold:#c9973f;--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--milk);color:var(--wine);font:15px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.02em;margin:0}
+.btn{background:var(--wine);color:var(--cream);border:0;border-radius:99px;padding:10px 20px;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--deep)}.btn:disabled{opacity:.4;cursor:default}
+.btn.g{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 2px var(--wine)}.btn.g:hover{background:var(--wine);color:var(--cream)}
+.btn.r{background:#a8412f}
+input,select,textarea{border:1.5px solid rgba(107,22,32,.25);border-radius:12px;padding:9px 12px;background:#fff;width:100%}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--wine)}
+input[type=color]{padding:2px;height:40px;width:70px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+label.i{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px;margin:6px 0}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--wine)}
+#login form{background:var(--milk);border-radius:26px;padding:36px;width:min(380px,100%)}
+#login h1{font-size:40px;margin-bottom:4px}#le{color:#a8412f;min-height:20px;margin:8px 0 0}
+header{position:sticky;top:0;z-index:5;background:var(--milk);border-bottom:1.5px solid rgba(107,22,32,.15);display:flex;align-items:center;gap:12px;padding:14px clamp(16px,4vw,48px);flex-wrap:wrap}
+header h1{font-size:26px;margin-right:auto}
+#st{font-size:13px;opacity:.7}
+nav{display:flex;gap:8px;padding:18px clamp(16px,4vw,48px) 0}
+nav button{border:0;background:rgba(107,22,32,.08);border-radius:99px;padding:9px 20px;font-weight:600;cursor:pointer}
+nav button.on{background:var(--wine);color:var(--cream)}
+main{padding:22px clamp(16px,4vw,48px) 80px;max-width:1200px}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.bar h2{font-size:30px;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 rgba(107,22,32,.1)}
+.card.off{opacity:.55}
+.th{height:170px;display:flex;justify-content:center;align-items:flex-end;padding-top:14px}.th img{height:100%;max-width:90%;object-fit:contain;object-position:bottom}
+.cb{padding:14px 16px 16px}.cb b{font:600 20px var(--serif);display:block}.cb small{opacity:.7}
+.cb .p{display:flex;align-items:center;gap:8px;margin:10px 0}.cb .p input{width:90px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel{background:#fff;border-radius:22px;padding:8px 24px 24px;max-width:640px}
+.panel h3{font-size:22px;margin-top:22px}
+.ex{display:grid;grid-template-columns:1fr 110px auto;gap:10px;margin:8px 0}
+.empty{padding:40px;background:#fff;border-radius:22px;text-align:center}
+dialog{border:0;border-radius:26px;padding:0;width:min(620px,94vw);max-height:92vh;background:var(--milk);color:var(--wine)}
+dialog::backdrop{background:rgba(62,12,20,.5)}
+dialog form{padding:26px;max-height:92vh;overflow:auto}
+dialog h2{font-size:28px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.imgbox{display:flex;gap:14px;align-items:center}.imgbox .th{width:120px;height:120px;border-radius:16px;flex:none}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px}
+.f{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;font-size:14px}.f input{padding:0}
+.acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.acts .btn:first-child{margin-right:auto}
+.note{font-size:13px;opacity:.7;margin:4px 0}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--wine);color:var(--cream);padding:12px 22px;border-radius:99px;opacity:0;transition:.3s;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.two{grid-template-columns:1fr}.ex{grid-template-columns:1fr 90px auto}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form id="lf">
+    <h1>Relax Admin</h1>
+    <p class="note">Sign in to manage your menu.</p>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p id="le" role="alert"></p>
+    <button class="btn" style="width:100%;margin-top:8px">Sign in</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1>Relax Admin</h1>
+    <span id="st"></span>
+    <a class="btn g" id="vs" target="_blank" rel="noopener" style="text-decoration:none">View site</a>
+    <a class="btn g" id="os" target="_blank" rel="noopener" style="text-decoration:none" hidden>Orders sheet</a>
+    <button class="btn" id="save" disabled>Save changes</button>
+    <button class="btn g" id="out">Sign out</button>
+  </header>
+  <nav id="tabs"><button data-t="drinks" class="on">Drinks</button><button data-t="extras">Extras and sizes</button><button data-t="set">Settings</button></nav>
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="df"></form></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== set these two before uploading ===== */
+const API="https://YOUR-WORKER.workers.dev";
+const SITE="https://YOUR-SITE.com";
+/* ========================================== */
+const $=s=>document.querySelector(s),CATS=["Hot Coffee","Iced Coffee","Matcha","Refreshments"];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let T="",C=null,dirty=false,tab="drinks",cur=null;
+try{T=sessionStorage.getItem("rt")||""}catch(e){}
+$("#vs").href=SITE;
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function mark(v=true){dirty=v;$("#save").disabled=!v;$("#st").textContent=v?"Unsaved changes":"All changes saved"}
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+async function api(p,o={}){
+  const r=await fetch(API+p,{...o,headers:{authorization:"Bearer "+T,...(o.headers||{})}});
+  if(r.status===401){signOut();throw new Error("auth")}
+  if(!r.ok)throw new Error(r.status);return r.json();
+}
+function signOut(){T="";try{sessionStorage.removeItem("rt")}catch(e){}$("#app").hidden=true;$("#login").hidden=false}
+$("#out").onclick=()=>{if(!dirty||confirm("You have unsaved changes. Sign out anyway?")){mark(false);signOut()}};
+$("#lf").onsubmit=async e=>{
+  e.preventDefault();$("#le").textContent="";
+  try{const r=await fetch(API+"/admin/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password:$("#pw").value})});
+    if(!r.ok)throw 0;T=(await r.json()).token;try{sessionStorage.setItem("rt",T)}catch(x){}$("#pw").value="";start()}
+  catch(x){$("#le").textContent="Wrong password or the server is unreachable."}
+};
+async function start(){
+  try{C=await api("/admin/cfg")}catch(e){return}
+  C.drinks=C.drinks||[];$("#login").hidden=true;$("#app").hidden=false;mark(false);draw();
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;[...$("#tabs").children].forEach(x=>x.classList.toggle("on",x===b));draw()};
+$("#save").onclick=async()=>{
+  const b=$("#save");b.disabled=true;b.textContent="Saving...";
+  try{await api("/admin/cfg",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(C)});C=await api("/admin/cfg");mark(false);draw();toast("Saved. The website updates within a minute.")}
+  catch(e){mark(true);toast("Could not save. Check your connection and try again.")}
+  b.textContent="Save changes";
+};
+
+/* ---------- views ---------- */
+function draw(){
+  const m=$("#main"),os=$("#os");os.hidden=!(C.cafe&&C.cafe.sheet);os.href=(C.cafe&&C.cafe.sheet)||"#";
+  if(tab==="drinks")m.innerHTML=drinksView();
+  else if(tab==="extras")m.innerHTML=extrasView();
+  else m.innerHTML=setView();
+}
+function drinksView(){
+  const h=`<div class="bar"><h2>Drinks</h2><button class="btn" data-add>Add a drink</button></div>`;
+  if(!C.drinks.length)return h+`<div class="empty"><h3>No drinks yet</h3><p>Start with the Relax starter menu, or add your first drink.</p><button class="btn" data-seed>Load starter menu</button></div>`;
+  return h+`<div class="grid">`+C.drinks.map((d,i)=>`<div class="card${d.available===false?" off":""}"><div class="th" style="background:${esc(d.bg)}"><img src="${esc(d.img)}" alt=""></div><div class="cb"><b>${esc(d.n)}</b><small>${esc(d.cat)}${d.bs?" · Best seller":""}${d.w?" · In slider":""}</small>
+  <div class="p"><input type="number" min="0" max="9999" data-p="${i}" value="${d.p}" aria-label="Price of ${esc(d.n)}"> EGP</div>
+  <div class="rw"><label class="i"><input type="checkbox" data-a="${i}" ${d.available!==false?"checked":""}> Available</label><button class="btn g" data-e="${i}">Edit</button></div></div></div>`).join("")+`</div>`;
+}
+function extrasView(){
+  return `<div class="bar"><h2>Extras and sizes</h2></div><div class="panel"><h3>Add-ons</h3><p class="note">Customers can add these to any drink you allow them on.</p>`+
+  C.extras.map((x,i)=>`<div class="ex"><input data-xn="${i}" value="${esc(x[0])}" aria-label="Extra name"><input type="number" min="0" data-xp="${i}" value="${x[1]}" aria-label="Extra price"><button class="btn g" data-xd="${i}" aria-label="Remove">Remove</button></div>`).join("")+
+  `<button class="btn g" data-xa ${C.extras.length>=12?"disabled":""}>Add an extra</button>
+  <h3>Sizes</h3><label for="sz">Large size costs this much more (EGP)</label><input id="sz" type="number" min="0" value="${C.sizes[1]}" style="width:120px"></div>`;
+}
+function setView(){
+  const c=C.cafe,p=C.promo;
+  return `<div class="bar"><h2>Settings</h2></div><div class="panel"><label for="cn">Cafe name</label><input id="cn" value="${esc(c.name)}">
+  <label for="df2">Delivery fee (EGP)</label><input id="df2" type="number" min="0" value="${c.deliveryFee}" style="width:140px">
+  <h3>Promo code</h3><div class="two"><div><label for="pc">Code</label><input id="pc" value="${esc(p.code)}" placeholder="e.g. RELAX10"></div><div><label for="pp">Discount (%)</label><input id="pp" type="number" min="0" max="90" value="${p.pct}"></div></div>
+  <p class="note">Leave the code empty to turn promo codes off.</p>
+  <h3>Orders sheet</h3><label for="sh">Google Sheet link</label><input id="sh" value="${esc(c.sheet||"")}" placeholder="https://docs.google.com/spreadsheets/...">
+  <p class="note">Every order is added to your Google Sheet automatically. Paste its link here to open it from the top of this page.</p></div>`;
+}
+$("#main").addEventListener("input",e=>{
+  const t=e.target,d=t.dataset;
+  if(d.p!==undefined){C.drinks[d.p].p=Math.max(0,Math.round(+t.value)||0)}
+  else if(d.xn!==undefined)C.extras[d.xn][0]=t.value;
+  else if(d.xp!==undefined)C.extras[d.xp][1]=Math.max(0,Math.round(+t.value)||0);
+  else if(t.id==="sz")C.sizes[1]=Math.max(0,Math.round(+t.value)||0);
+  else if(t.id==="cn")C.cafe.name=t.value;
+  else if(t.id==="df2")C.cafe.deliveryFee=Math.max(0,Math.round(+t.value)||0);
+  else if(t.id==="pc")C.promo.code=t.value.toUpperCase();
+  else if(t.id==="pp")C.promo.pct=Math.min(90,Math.max(0,Math.round(+t.value)||0));
+  else if(t.id==="sh")C.cafe.sheet=t.value.trim();
+  else return;
+  mark();
+});
+$("#main").addEventListener("change",e=>{const t=e.target;if(t.dataset.a!==undefined){C.drinks[t.dataset.a].available=t.checked;mark();draw()}});
+$("#main").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.add!==undefined)openDlg(-1);
+  else if(d.e!==undefined)openDlg(+d.e);
+  else if(d.seed!==undefined){seed();mark();draw()}
+  else if(d.xa!==undefined){C.extras.push(["New extra",10]);mark();draw()}
+  else if(d.xd!==undefined){const k=+d.xd;if(!confirm("Remove "+C.extras[k][0]+"?"))return;C.extras.splice(k,1);C.drinks.forEach(x=>x.exs=(x.exs||[]).filter(i=>i!==k).map(i=>i>k?i-1:i));mark();draw()}
+});
+
+/* ---------- drink editor ---------- */
+function openDlg(i){
+  const n=i<0,d=n?{id:"",n:"",cat:CATS[1],p:60,d:"",long:"",tags:[],img:"",bg:"#f7efe3",f:[3,3,3],exs:[],bs:0,w:"",h:"50%",available:true}:structuredClone(C.drinks[i]);
+  cur={i,d};
+  $("#df").innerHTML=`<h2>${n?"Add a drink":"Edit drink"}</h2>
+  <label for="fn">Name</label><input id="fn" value="${esc(d.n)}" maxlength="40" required>
+  <div class="two"><div><label for="fc">Category</label><select id="fc">${CATS.map(c=>`<option ${c===d.cat?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div><label for="fp">Price (EGP)</label><input id="fp" type="number" min="0" max="9999" value="${d.p}" required></div></div>
+  <label for="fd">Short description</label><input id="fd" value="${esc(d.d)}" maxlength="90">
+  <label for="fl">Full description</label><textarea id="fl" rows="3" maxlength="300">${esc(d.long)}</textarea>
+  <label for="ft">Ingredients (comma separated)</label><input id="ft" value="${esc((d.tags||[]).join(", "))}">
+  <label>Photo</label><div class="imgbox"><div class="th" id="pvb" style="background:${esc(d.bg)}"><img id="pv" src="${esc(d.img)}" alt=""></div><div><input id="fi" type="file" accept="image/png,image/webp,image/jpeg"><p class="note">Use a PNG with a transparent background, the drink only. Tall photos look best.</p></div></div>
+  <div class="two"><div><label for="fb">Card colour</label><input id="fb" type="color" value="${esc(d.bg)}"></div><div></div></div>
+  <label>Taste</label>${["Strength","Sweetness","Creaminess"].map((x,j)=>`<div class="f"><span>${x}</span><input type="range" min="1" max="5" id="f${j}" value="${d.f[j]}"></div>`).join("")}
+  <label>Allowed add-ons</label><div class="chk">${C.extras.map((x,j)=>`<label class="i"><input type="checkbox" class="xx" value="${j}" ${(d.exs||[]).includes(j)?"checked":""}> ${esc(x[0])}</label>`).join("")||'<span class="note">No add-ons yet.</span>'}</div>
+  <label class="i" style="margin-top:14px"><input type="checkbox" id="fs" ${d.bs?"checked":""}> Show in Best sellers</label>
+  <label class="i"><input type="checkbox" id="fh" ${d.w?"checked":""}> Show in the home page slider</label>
+  <div class="two"><div><label for="fw">Slider word (behind the cup)</label><input id="fw" value="${esc(d.w)}" maxlength="10" placeholder="e.g. LATTE"></div><div><label for="fz">Cup size in slider</label><input id="fz" type="range" min="35" max="70" value="${parseInt(d.h)||50}"></div></div>
+  <div class="acts"><button type="button" class="btn r" id="fx" ${n?"hidden":""}>Delete</button><button type="button" class="btn g" id="fq">Cancel</button><button class="btn" id="fk">Done</button></div>`;
+  $("#dlg").showModal();
+}
+$("#df").addEventListener("input",e=>{if(e.target.id==="fb")$("#pvb").style.background=e.target.value});
+$("#df").addEventListener("change",async e=>{
+  if(e.target.id!=="fi"||!e.target.files[0])return;
+  const k=$("#fk");k.disabled=true;k.textContent="Uploading...";
+  try{const bm=await createImageBitmap(e.target.files[0]),s=Math.min(1,900/bm.height),c=document.createElement("canvas");
+    c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/webp",.9));
+    const r=await api("/admin/upload",{method:"POST",headers:{"content-type":"image/webp"},body:b});
+    cur.d.img=r.url;$("#pv").src=r.url}
+  catch(x){toast("Could not upload that image")}
+  k.disabled=false;k.textContent="Done";
+});
+$("#df").addEventListener("click",e=>{
+  if(e.target.id==="fq")$("#dlg").close();
+  if(e.target.id==="fx"&&confirm("Delete "+cur.d.n+"? This cannot be undone.")){C.drinks.splice(cur.i,1);mark();draw();$("#dlg").close()}
+});
+$("#df").addEventListener("submit",e=>{
+  e.preventDefault();const d=cur.d,v=id=>$("#"+id).value;
+  if(!d.img){toast("Please add a photo first");return}
+  d.n=v("fn").trim();d.cat=v("fc");d.p=Math.max(0,Math.round(+v("fp"))||0);d.d=v("fd").trim();d.long=v("fl").trim()||d.d;
+  d.tags=v("ft").split(",").map(x=>x.trim()).filter(Boolean).slice(0,6);d.bg=v("fb");d.f=[0,1,2].map(j=>+v("f"+j));
+  d.exs=[...document.querySelectorAll(".xx:checked")].map(x=>+x.value);d.bs=$("#fs").checked?1:0;
+  d.w=$("#fh").checked?(v("fw").trim().toUpperCase()||d.n.toUpperCase().slice(0,8)):"";d.h=v("fz")+"%";
+  if(cur.i<0){let id=d.n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,24)||"drink";while(C.drinks.some(x=>x.id===id))id+="-"+Math.random().toString(36).slice(2,5);d.id=id;d.available=true;C.drinks.push(d)}
+  else C.drinks[cur.i]=d;
+  mark();draw();$("#dlg").close();
+});
+
+/* ---------- starter menu ---------- */
+function seed(){
+  const U="https://res.cloudinary.com/df5qqg0v0/image/upload/v1796";
+  const S=[
+  ["latte","Iced Latte","Iced Coffee",85,"Double espresso, cold milk, slow swirl.","Two shots of espresso poured over cold milk and ice, left to swirl before you stir. Creamy on top, dark at the bottom.","Double espresso,Cold milk,Ice",[3,3,4],[0,1,2,3],"#f7efe3",1,"LATTE","50%","428976/latte_lsf33w.png"],
+  ["brew","Cold Brew","Iced Coffee",95,"Steeped for 18 hours. Smooth and dark.","Coarse-ground beans steeped cold for 18 hours, then poured over ice. Low acidity and no milk, so the coffee does all the talking.","18-hour steep,No milk,Over ice",[5,1,1],[0,1,2,3],"#f6e4e1",1,"BREW","42%","429061/brew_ldbrui.png"],
+  ["matcha","Matcha Cloud","Matcha",110,"Ceremonial matcha over oat milk and ice.","Ceremonial matcha whisked smooth and poured over oat milk and ice. Green at the bottom, a soft cloud on top.","Ceremonial matcha,Oat milk,Ice",[3,3,4],[1,2,4],"#eaf1d9",1,"MATCHA","52%","429060/matcha_iq8lrx.png"],
+  ["lemonade","Strawberry Lemonade","Refreshments",90,"Fresh strawberry and lemon over ice.","Strawberries and lemon, pressed and poured over ice. Bright, sharp, and not too sweet.","Fresh strawberry,Lemon,Ice",[1,4,1],[5],"#fbe6e2",1,"BERRY","46%","429063/lemonade_gzcigq.png"],
+  ["spanish","Spanish Latte","Iced Coffee",95,"Espresso with sweet condensed milk.","Espresso poured over ice and cold milk, sweetened with condensed milk. Richer and rounder than the classic iced latte.","Espresso,Condensed milk,Ice",[3,5,4],[0,1,3],"#f7efe3",0,"","","432484/Photorealistic_Iced_Latte_Cup_Cutout_da5sw5.png"],
+  ["iceam","Iced Americano","Iced Coffee",70,"Double espresso over cold water and ice.","A clean, bold double espresso lengthened with cold water over ice. Nothing added unless you ask.","Double espresso,Cold water,Ice",[4,1,1],[0,2,3],"#f6e4e1",0,"","","429061/brew_ldbrui.png"],
+  ["espresso","Espresso","Hot Coffee",45,"Double shot, short and strong.","A short double shot pulled from our house roast. Dark chocolate, toasted nuts, a long finish.","Double shot,House roast",[5,1,1],[2,3],"#f3e8de",0,"","","434301/Double-Walled_Espresso_with_Golden_Crema_fotdps.png"],
+  ["cappuccino","Cappuccino","Hot Coffee",65,"Espresso, steamed milk, thick foam.","Equal parts espresso, steamed milk and velvety foam. Light, warm and easy to finish.","Espresso,Steamed milk,Foam",[3,2,4],[0,1,2,3],"#f3e8de",0,"","","433183/Floating_Latte_Cup_with_Embossed_Lid_id5o8w.png"],
+  ["flatwhite","Flat White","Hot Coffee",70,"Double ristretto with silky milk.","Double ristretto topped with thin, silky milk. Stronger and smoother than a latte.","Double ristretto,Silky milk",[4,2,4],[0,1,2,3],"#f3e8de",0,"","","433589/Photorealistic_Latte_Art_Takeaway_Cup_yw7pki.png"],
+  ["hotmatcha","Hot Matcha","Matcha",95,"Whisked matcha with steamed milk.","Ceremonial matcha whisked smooth and topped with steamed milk. Grassy, mellow and warm.","Ceremonial matcha,Steamed milk",[3,2,4],[1,2,4],"#eaf1d9",0,"","","433958/Speckled_Ceramic_Matcha_Latte_Coaster_drurte.png"],
+  ["lemonmint","Lemon Mint","Refreshments",75,"Fresh lemon and mint over ice.","Fresh lemon juice muddled with mint and poured over ice. Sharp, cool and made to be sipped slowly.","Lemon,Fresh mint,Ice",[1,3,1],[5],"#fbe6e2",0,"","","434491/Mint-Lime_Iced_Highball_with_Fresh_Garnishes_vyb8gf.png"]];
+  C.drinks=S.map(r=>({id:r[0],n:r[1],cat:r[2],p:r[3],d:r[4],long:r[5],tags:r[6].split(","),f:r[7],exs:r[8],bg:r[9],bs:r[10],w:r[11],h:r[12]||"50%",img:U+r[13],available:true}));
+}
+
+if(T)start();
+</script>
+</body>
+</html>
